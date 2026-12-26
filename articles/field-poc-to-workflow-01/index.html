@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現場PoCを、個人資産から会社資産へ——FDEに求められる仕事 | KODO-AI</title>
+  <meta name="description" content="見積書の確認を例に、現場の試作をチームで使える仕組みに育てる方法を紹介します。個人開発にも役立つ進み具合の記録と再開の工夫を解説します。">
+  <link rel="canonical" href="https://kodo-ai.net/articles/field-poc-to-workflow-01/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kodo-ai.net/articles/field-poc-to-workflow-01/">
+  <meta property="og:title" content="現場PoCを、個人資産から会社資産へ——FDEに求められる仕事">
+  <meta property="og:description" content="見積書の確認を例に、現場の試作をチームで使える仕組みに育てる方法を紹介します。個人開発にも役立つ進み具合の記録と再開の工夫を解説します。">
+  <meta property="og:site_name" content="KODO-AI">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://kodo-ai.net/articles/field-poc-to-workflow-01/images/field-poc-to-workflow.png">
+  <meta property="og:image:width" content="1774">
+  <meta property="og:image:height" content="887">
+  <meta property="og:image:alt" content="現場の試作からFDEとの協働を経てチームで使う仕組みへ">
+  <meta property="article:author" content="KODO-AI">
+  <meta property="article:tag" content="FDE">
+  <meta property="article:tag" content="個人開発">
+  <meta property="article:tag" content="PoC">
+  <meta property="article:tag" content="業務改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="現場PoCを、個人資産から会社資産へ——FDEに求められる仕事">
+  <meta name="twitter:description" content="見積書の確認を例に、現場の試作をチームで使える仕組みに育てる方法を紹介します。個人開発にも役立つ進み具合の記録と再開の工夫を解説します。">
+  <meta name="twitter:image" content="https://kodo-ai.net/articles/field-poc-to-workflow-01/images/field-poc-to-workflow.png">
+  <meta name="twitter:image:alt" content="現場の試作からFDEとの協働を経てチームで使う仕組みへ">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://kodo-ai.net/articles/field-poc-to-workflow-01/",
+      "headline": "現場PoCを、個人資産から会社資産へ——FDEに求められる仕事",
+      "description": "見積書の確認を例に、現場の試作をチームで使える仕組みに育てる方法を紹介します。個人開発にも役立つ進み具合の記録と再開の工夫を解説します。",
+      "url": "https://kodo-ai.net/articles/field-poc-to-workflow-01/",
+      "image": "https://kodo-ai.net/articles/field-poc-to-workflow-01/images/field-poc-to-workflow.png",
+      "inLanguage": "ja",
+      "dateCreated": "2026-12-26T00:00:00+09:00",
+      "dateModified": "2026-12-26T00:00:00+09:00",
+      "author": {
+        "@id": "https://kodo-ai.net/#person"
+      },
+      "isPartOf": {
+        "@id": "https://kodo-ai.net/articles/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://kodo-ai.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://kodo-ai.net/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "現場PoCを、個人資産から会社資産へ——FDEに求められる仕事",
+          "item": "https://kodo-ai.net/articles/field-poc-to-workflow-01/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #04080F;
+      --surface: #080F1A;
+      --surface2: #0D1625;
+      --border: rgba(0,149,255,0.1);
+      --border-hover: rgba(0,149,255,0.4);
+      --accent: #0095FF;
+      --accent-bright: #40D8FF;
+      --accent-dim: rgba(0,149,255,0.12);
+      --deep-blue: #0050FF;
+      --white: #FFFFFF;
+      --text: rgba(255,255,255,0.9);
+      --muted: rgba(255,255,255,0.45);
+      --muted2: rgba(255,255,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    body > nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(4,8,15,0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white) !important;
+      background: var(--accent);
+      padding: 8px 18px;
+      border-radius: 100px;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; color: var(--white) !important; }
+
+    @media (max-width: 640px) {
+      body > nav { padding: 0 20px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+    }
+
+    /* ===== ARTICLE HERO ===== */
+    .article-hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px 56px;
+    }
+
+    .article-hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding-top: 64px;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted2);
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover { color: var(--white); }
+    .breadcrumb span { margin: 0 8px; }
+
+    .article-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .article-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .article-title {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .article-meta {
+      font-size: 13px;
+      color: var(--muted2);
+    }
+
+    /* ===== ARTICLE BODY ===== */
+    .article-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .article-body h2 {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 800;
+      color: var(--white);
+      margin: 48px 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 32px 0 12px;
+    }
+
+    .article-body p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .article-body ul, .article-body ol {
+      padding-left: 24px;
+      margin-bottom: 20px;
+    }
+
+    .article-body li {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .article-body strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .article-body code {
+      background: var(--surface2);
+      color: var(--accent-bright);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+
+    .article-body th {
+      background: var(--surface2);
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .article-body td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .article-body tr:nth-child(even) td {
+      background: rgba(0,149,255,0.03);
+    }
+
+    /* 画像 */
+    .article-img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin: 24px 0 8px;
+    }
+
+    .article-img-caption {
+      font-size: 13px;
+      color: var(--muted2);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0 8px;
+    }
+
+    .img-row .article-img { margin: 0; }
+
+    @media (max-width: 560px) {
+      .img-row { grid-template-columns: 1fr; }
+    }
+
+    /* カード共通 */
+    .trend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0;
+      transition: border-color 0.2s;
+    }
+
+    .trend-card:hover { border-color: var(--border-hover); }
+
+    .trend-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .trend-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 0 10px;
+    }
+
+    .trend-card p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.8;
+      margin: 0 0 10px;
+    }
+
+    .trend-card p:last-child { margin-bottom: 0; }
+
+    /* チェックリスト */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 20px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* コールアウト */
+    .callout {
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+
+    .callout p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* ===== CTA ===== */
+    .article-cta {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .article-cta-inner { max-width: 480px; margin: 0 auto; }
+
+    .article-cta h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .article-cta p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(0,149,255,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,149,255,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-brand span { color: var(--accent); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--muted); }
+
+    .footer-copy {
+      width: 100%;
+      font-size: 12px;
+      color: var(--muted2);
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      footer { padding: 28px 20px; }
+      .footer-brand { font-size: 15px; }
+    }
+
+    .article-body a { color: var(--accent-bright); }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding: 16px 20px; margin-bottom: 28px; background: var(--accent-dim); }
+    .article-body blockquote p { margin: 0; font-size: 13px; }
+    .article-body h2 { scroll-margin-top: 84px; }
+
+    .article-body { overflow-wrap: anywhere; }
+    .article-body h3 { scroll-margin-top: 84px; }
+    .breadcrumb { line-height: 1.8; }
+    .article-meta { color: var(--muted); }
+    .article-figure { margin: 36px 0; background: var(--surface); border: 1px solid rgba(64,216,255,0.22); border-radius: 20px; overflow: hidden; }
+    .article-figure > img { display: block; width: 100%; height: auto; }
+    .article-figure figcaption { padding: 18px 22px; border-top: 1px solid var(--border); font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+    .article-figure figcaption strong { display: block; font-size: 14px; color: var(--accent-bright); margin-bottom: 4px; }
+    .article-body .figure-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; list-style: none; padding: 0; margin: 0; }
+    .figure-stages li { padding: 16px 14px; margin: 0; font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.7); border-top: 1px solid var(--border); }
+    .figure-stages li + li { border-left: 1px solid var(--border); }
+    .figure-stages strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .figure-kicker { padding: 22px 22px 0; color: var(--accent-bright); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
+    .article-body .workflow-title { margin: 10px 22px 0; font-size: 20px; }
+    .article-body .workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 24px 22px; padding: 0; }
+    .workflow-steps li { position: relative; padding: 14px 10px; margin: 0; background: var(--surface2); border: 1px solid rgba(64,216,255,0.2); border-radius: 12px; font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.7); }
+    .workflow-steps li + li::before { content: '→'; position: absolute; left: -17px; top: 40%; font-size: 16px; color: var(--accent-bright); }
+    .step-num { display: block; margin-bottom: 8px; color: var(--accent-bright); font-size: 12px; font-weight: 800; }
+    .workflow-steps strong { display: block; margin-bottom: 6px; font-size: 14px; }
+    .workflow-steps .human-review { background: rgba(0,149,255,0.14); border-color: var(--accent); }
+    .workflow-exception { margin: 0 22px 24px; padding: 16px; border-radius: 12px; background: rgba(255,190,100,0.07); border: 1px dashed rgba(255,190,100,0.4); font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.8); }
+    .workflow-exception strong { color: #FFD49A; }
+    .article-body .workflow-exception p { font-size: 13px; margin: 6px 0 0; }
+    .related-cta { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+    @media (max-width: 600px) {
+      .article-body .figure-stages { grid-template-columns: 1fr; }
+      .figure-stages li { padding: 12px 18px; }
+      .figure-stages li + li { border-left: 0; }
+      .article-body .workflow-steps { grid-template-columns: 1fr; gap: 22px; }
+      .workflow-steps li { padding: 14px 16px; }
+      .workflow-steps li + li::before { content: '↓'; left: calc(50% - 6px); top: -24px; }
+      .step-num { float: left; margin: 0 14px 0 0; line-height: 1.8; }
+      .article-figure figcaption { padding: 16px 18px; }
+    }
+
+    .step-state { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(64,216,255,0.2); color: var(--accent-bright); font-size: 11px; line-height: 1.8; }
+    .workflow-records { margin: 0 22px 24px; padding: 18px; border: 1px solid rgba(64,216,255,0.3); border-radius: 12px; background: rgba(0,149,255,0.08); }
+    .workflow-records > strong { display: block; color: var(--accent-bright); font-size: 14px; line-height: 1.8; }
+    .article-body .workflow-records p { margin: 8px 0 12px; font-size: 13px; line-height: 1.8; }
+    .records-next { display: block; padding-top: 12px; border-top: 1px solid var(--border); color: var(--white); font-size: 13px; line-height: 1.8; }
+
+    .article-body .reader-jump { margin: 24px 0 32px; padding: 16px 20px; background: var(--accent-dim); border: 1px solid rgba(64,216,255,0.25); border-radius: 12px; font-size: 14px; line-height: 1.8; }
+    .reader-jump a { font-weight: 700; text-decoration: none; }
+    .reader-jump a:hover { text-decoration: underline; }
+  
+    .article-body { max-width: 700px; padding: 36px 22px; line-break: strict; }
+    .article-body p, .article-body li { font-size: 17px; line-height: 1.95; margin-bottom: 1.35em; }
+    .article-body h2 { font-size: clamp(22px, 4vw, 27px); line-height: 1.5; margin: 2.3em 0 1em; border-bottom: 0; border-left: 4px solid var(--accent-bright); padding: 0 0 0 14px; }
+    .article-body h3 { font-size: 19px; color: var(--accent-bright); line-height: 1.6; }
+    .article-body p strong, .article-body ul strong { color: #8beaff; }
+    .article-title { font-weight: 800; letter-spacing: 0; line-height: 1.45; }
+    .article-hero { padding-bottom: 32px; }
+    .breadcrumb { color: #b4c1d0; }
+    .article-body .reader-jump { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 16px; }
+    .reader-jump a { padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+    .article-figure figcaption, .article-body .workflow-steps li, .step-state { font-size: 15px; color: #d5e5f4; }
+    .article-body .workflow-steps li { margin: 0; line-height: 1.7; }
+    .step-state { color: var(--accent-bright); }
+    @media (max-width: 690px) {
+      .article-body .workflow-steps { grid-template-columns: 1fr; gap: 22px; }
+      .workflow-steps li + li::before { content: '↓'; left: 48%; top: -24px; }
+      .article-body p, .article-body ul li { font-size: 16px; }
+    }
+    .article-body .reader-jump a { font-size: 15px; }
+    .article-body .workflow-steps li { padding: 14px 12px; }
+  
+
+    .article-figure img { width: 100%; height: auto; display: block; }
+    .article-figure figcaption { text-align: center; }
+    .article-body .reader-jump a { font-size: 15px; }
+    .ticket { padding: 18px; background: #112338; border-radius: 12px; margin: 24px 0; }
+    .ticket strong { color: #8beaff; }
+    .ticket p { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">KODO<span>-AI</span></a>
+    <ul class="nav-links">
+      <li><a href="/#works">Works</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/#contact" class="nav-cta">お問い合わせ</a></li>
+    </ul>
+  </nav>
+  <header class="article-hero">
+    <div class="article-hero-inner">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">ホーム</a><span>›</span><a href="/articles/">Articles</a><span>›</span>現場PoCを、個人資産から会社資産へ——FDEに求められる仕事
+      </nav>
+      <div class="article-tags">
+        <span class="article-tag">個人開発</span>
+        <span class="article-tag">現場PoC</span>
+        <span class="article-tag">FDE・業務改善</span>
+      </div>
+      <h1 class="article-title">現場PoCを、個人資産から会社資産へ——FDEに求められる仕事</h1>
+      <p class="article-meta"><time datetime="2026-12-26">2026年12月26日</time> &nbsp;|&nbsp; KODO-AI &nbsp;|&nbsp; 読了時間 約6分</p>
+    </div>
+  </header>
+  <main>
+    <article class="article-body">
+<p>「昨日の書類、どこまで確認した？」</p>
+<p>担当者が休んだ朝、あなたが代わりに仕事を引き継ぐことになった。机の上には、古い見積書と新しい見積書。画面には、金額が変わった場所が赤く表示されている。</p>
+<p>でも、<strong>その金額を誰かが確認したのか、もう経理に伝えたのか</strong>は分からない。</p>
+<p>これは架空の例だ。書類を比べるツールが動いても、仕事の続きを引き継ぐには、もう少し情報が必要になる。</p><nav class="reader-jump" aria-label="目次"><a href="#steps">進み具合の記録</a><a href="#records">データの活用</a><a href="#for-indie-developers">個人開発の実践例</a><a href="#fde">FDEの仕事</a></nav>
+<h2 id="intro">現場の工夫を会社の財産にする</h2>
+<p>このツールを作ったのは、毎日見積書を比べている担当者だ。AIに相談しながら、まずは「金額の違いを自動で見つけられるか」を試した。</p><figure class="article-figure"><img src="images/manga-1.webp" width="611" height="611" alt="２枚の見積書を見比べる担当者"><figcaption>金額が変わった行を赤く表示する。</figcaption></figure>
+<p>こうして、アイデアが実際に役立つかを小さく試すことを <strong>PoC（概念実証）</strong> と呼ぶ。この記事では、仕事をよく知る人が自分で試す取り組みを「現場PoC」と呼ぶ。</p>
+<p>画面の見本（モックアップ）を先に作ることもある。今回のように、いきなり動くものを作って試すこともできる。</p>
+<p>私は、<strong>現場PoCを個人資産から会社資産へ昇格させることこそ、FDEの使命</strong>だと考えている。</p>
+<p>FDEは、現場に入り、そこで働く人と一緒に仕事の仕組みを作るエンジニアだ。英語では Forward Deployed Engineer と呼ぶ。</p>
+<p>ここでいう会社資産とは、担当者が変わっても使えて、仕事の記録やコツが残り、次の改善に役立つ仕組みのことだ。</p><figure class="article-figure"><img src="images/field-poc-to-workflow.png" width="1774" height="887" alt="現場の担当者が試作し、FDEと手順を考え、チームで使う様子"><figcaption>現場で試す → FDEと手順を決める → チームで使う</figcaption></figure>
+<h2 id="steps">どこまで進んだかを残す</h2>
+<p>担当者が一人なら、頭の中で作業の順番を覚えておける。毎日何十件も処理し、途中で別の人に渡すなら、１件ずつ進み具合を記録したい。</p>
+<p>たとえば、見積書の組に「42番」と番号を付ける。画面に「42番・確認済み・経理への送信待ち」と出ていれば、代わりの人も送信から始められる。</p>
+<p><strong>今どこにいて、次に誰が何をするかを記録する。</strong> これがステップ管理だ。</p><div class="ticket">見積書42番<p>✓ 受付　✓ 比較　✓ 確認</p><strong>次の作業　経理へ送信</strong></div>
+<h3>送信の途中で止まったら？</h3>
+<p>送信ボタンを押した直後に通信が切れた。経理には届いているかもしれない。もう一度送ると、同じ見積書が２件登録されるおそれがある。</p>
+<p>そこで、経理側でも「42番」を検索できるようにする。届いていれば完了にし、届いていなければ送り直す。受け取る側でも同じ番号の二重登録を防ぐ。</p>
+<h2 id="records">記録が次の改善につながる</h2>
+<p>私が心配しているのは、毎日使うツールなのに、昨日の結果が今日の結果で上書きされてしまうことだ。</p>
+<p>たとえば、担当者が何度も金額を直していたとする。最後の金額だけが残っていると、どこで読み間違えたのかを後から調べにくい。</p>
+<p>そこで、同じ番号に「ツールが読み取った金額」「人が直した金額」「直した理由」を結び付けておく。</p>
+<p>ある取引先の書類で、税抜きの金額を税込みと読み間違えることが多いと分かったら、次に直す場所が見えてくる。</p>
+<p><strong>記録を別のツールでも読める形で取り出せるようにする。</strong> そうすれば、あとから集計機能を追加したり、経理のシステムに渡したりできる。</p>
+<p>保存する情報は必要なものに絞り、誰が見られるか、いつ消すかも決めておきたい。</p>
+<h2 id="for-indie-developers">個人開発なら、どこから整えるか</h2>
+<p>自作のPDF読み取りアプリを例に考えてみよう。最初は、使う人が困っていることに合わせて一つずつ足していけばいい。</p>
+<h3>自分で試すとき</h3>
+<p>読み取りに失敗したら、どのファイルで、どこまで進んだかをメモする。次に試すとき、同じ条件で確かめられる。</p>
+<h3>人に使ってもらうとき</h3>
+<p>時間がかかる処理には「読み取り中」「完了」「失敗」を表示する。失敗したら「パスワードを解除して、もう一度選んでください」のように、次にできることを伝える。</p>
+<h3>繰り返し使ってもらうとき</h3>
+<p>以前の結果を開けるようにする。表計算ソフトで使いたい人には、表のデータを渡せるCSV形式での保存も役立つ。</p>
+<h3>チームで使うとき</h3>
+<p>誰が確認を終えたかを残し、担当者が休んでも別の人が続きを進められるようにする。困ったときの相談先も決める。</p>
+<p><strong>まずは自分のアプリで、処理の途中に画面を閉じてみよう。</strong> 開き直したとき、どこまで進んだか分かるだろうか。もう一度押しても結果は重複しないだろうか。</p>
+<h2 id="fde">FDEは現場で何を聞くか</h2>
+<p>書類比較の例に戻ろう。担当者に作業を見せてもらうと、金額が変わっていても経理に伝えない場合があった。</p>
+<p>「この違いは、なぜ報告しなかったんですか？」</p>
+<p>「税の表示が変わっただけで、支払う総額は同じだからです」</p>
+<p>この答えには、現場の人が身につけた仕事のコツが詰まっている。FDEはその理由を聞き、現場の人や責任者と一緒に、どこまで自動化し、どこで人が判断するかを決める。</p>
+<p>たとえば、経理に送る一覧に元の書類の該当箇所も添える。経理の人が書類を探し直す手間を減らせる。</p>
+<h2 id="check">会社の仕組みにする前に確かめること</h2>
+<ul><li><strong>目的</strong>　誰のどんな手間を減らしたいか。</li><li><strong>手順</strong>　誰が確認し、何が済んだら次へ進むか。</li><li><strong>例外</strong>　読めない書類は誰に戻し、どこからやり直すか。</li><li><strong>記録</strong>　何を残し、次の仕事でどう使うか。</li><li><strong>運用</strong>　誰が使えて、故障や変更に誰が対応するか。</li><li><strong>効果</strong>　経理への引き渡しまで含めて、時間や見落としは減ったか。</li></ul>
+<p>まずは１種類の書類で試す。担当者の作業が早くなっても、経理の確認が増えていたら、仕事全体の流れを見直す。</p>
+<p>このように、役に立つ最小限の機能を届け、実際に使う人から学ぶ考え方を <strong>MVP（実用最小限の製品）</strong> と呼ぶ。</p>
+<p>個人の作業を助けるだけで十分な場合もある。使う人数や効果、維持する手間を見て、どこまで広げるかを決めたい。</p>
+<h2 id="finish">個人の工夫を、次の人へ</h2>
+<p>冒頭の「昨日の書類、どこまで確認した？」に、担当者が休んでいても答えられる。さらに、過去の記録から、次に直すべきところも分かる。</p>
+<p>こうした例を積み重ねて、現場の知識を別の仕事にも生かせる手順や判断基準にまとめていきたい。それが、私が考えるFDEの仕事だ。</p>
+<h2 id="sources">参考資料</h2>
+<ul><li><a href="https://learn.microsoft.com/en-gb/power-platform/developer/fusion-development">現場の人と専門の開発者が協力する方法（Microsoft）</a></li><li><a href="https://openai.com/business/forward-deployed-engineering/">FDEの仕事（OpenAI）</a></li><li><a href="https://agilealliance.org/glossary/mvp/">MVPの考え方（Agile Alliance）</a></li></ul>
+<p class="related-cta"><a href="/articles/">ほかの記事を読む →</a></p></article>
+  </main>
+  <footer>
+    <a href="/" class="footer-brand">KODO<span>-AI</span></a>
+    <ul class="footer-links">
+      <li><a href="/articles/">Articles</a></li>
+      <li><a href="/#works">Works</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/privacy/">プライバシーポリシー</a></li>
+      <li><a href="mailto:ravencrow080@gmail.com">お問い合わせ</a></li>
+      <li><a href="https://x.com/KT_5253" target="_blank" rel="noopener">X</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 KODO-AI. All rights reserved.</p>
+  </footer>
+</body>
+</html>

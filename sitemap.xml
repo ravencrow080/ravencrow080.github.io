@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kodo-ai.net/</loc>
-    <lastmod>2026-07-28</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kodo-ai.net/articles/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -64,5 +64,10 @@
     <loc>https://kodo-ai.net/zukan/</loc>
     <lastmod>2026-07-15</lastmod>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kodo-ai.net/articles/field-poc-to-workflow-01/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
